@@ -1,61 +1,74 @@
 ﻿{
-    "version": 3,
-    "configurePresets": [
-        {
-            "name": "windows-base",
-            "hidden": true,
-            "generator": "Ninja",
-            "binaryDir": "${sourceDir}/out/build/${presetName}",
-            "installDir": "${sourceDir}/out/install/${presetName}",
-            "cacheVariables": {
-                "CMAKE_C_COMPILER": "cl.exe",
-                "CMAKE_CXX_COMPILER": "cl.exe"
-            },
-            "condition": {
-                "type": "equals",
-                "lhs": "${hostSystemName}",
-                "rhs": "Windows"
-            }
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "windows-base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "installDir": "${sourceDir}/out/install/${presetName}",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "cl.exe",
+        "CMAKE_CXX_COMPILER": "cl.exe"
+      },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      }
+    },
+    {
+      "name": "x64-debug",
+      "displayName": "x64 Debug",
+      "inherits": "windows-base",
+      "architecture": {
+        "value": "x64",
+        "strategy": "external"
+      },
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "SDL3_image_DIR": {
+          "value": "C:\\DEV\\libs\\SDL3_image-3.2.4-msvc\\win\\debug\\cmake",
+          "type": "PATH"
         },
-        {
-            "name": "x64-debug",
-            "displayName": "x64 Debug",
-            "inherits": "windows-base",
-            "architecture": {
-                "value": "x64",
-                "strategy": "external"
-            },
-            "cacheVariables": {
-                "CMAKE_BUILD_TYPE": "Debug"
-            }
+        "SDL3_DIR": {
+          "value": "C:\\DEV\\libs\\SDL3-3.2.16-msvc\\win\\debug\\cmake",
+          "type": "PATH"
         },
-        {
-            "name": "x64-release",
-            "displayName": "x64 Release",
-            "inherits": "x64-debug",
-            "cacheVariables": {
-                "CMAKE_BUILD_TYPE": "Release"
-            }
+        "SDL3_ttf_DIR": {
+          "value": "C:\\DEV\\libs\\SDL3_ttf-msvc\\win\\debug\\cmake",
+          "type": "PATH"
         },
-        {
-            "name": "x86-debug",
-            "displayName": "x86 Debug",
-            "inherits": "windows-base",
-            "architecture": {
-                "value": "x86",
-                "strategy": "external"
-            },
-            "cacheVariables": {
-                "CMAKE_BUILD_TYPE": "Debug"
-            }
-        },
-        {
-            "name": "x86-release",
-            "displayName": "x86 Release",
-            "inherits": "x86-debug",
-            "cacheVariables": {
-                "CMAKE_BUILD_TYPE": "Release"
-            }
+        "GLEW_DIR": {
+          "value": "C:\\DEV\\libs\\glew-2.1.0-msvc\\win\\debug\\lib\\cmake",
+          "type": "PATH"
         }
-    ]
+      }
+    },
+    {
+      "name": "x64-release",
+      "displayName": "x64 Release",
+      "inherits": "x64-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "SDL3_image_DIR": {
+          "value": "C:\\DEV\\libs\\SDL3_image-3.2.4-msvc\\win\\release\\cmake",
+          "type": "PATH"
+        },
+        "SDL3_DIR": {
+          "value": "C:\\DEV\\libs\\SDL3-3.2.16-msvc\\win\\release\\cmake",
+          "type": "PATH"
+        },
+        "SDL3_ttf_DIR": {
+          "value": "C:\\DEV\\libs\\SDL3_ttf-msvc\\win\\release\\cmake",
+          "type": "PATH"
+        },
+        "GLEW_DIR": {
+          "value": "C:\\DEV\\libs\\glew-2.1.0-msvc\\win\\release\\lib\\cmake",
+          "type": "PATH"
+        }
+      }
+    }
+    
+  ]
 }
